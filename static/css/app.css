@@ -1,0 +1,182 @@
+/***** 1) Bootstrap root variables (your palette) *****/
+:root {
+  --bs-blue: #0d6efd;
+  --bs-indigo: #6610f2;
+  --bs-purple: #6f42c1;
+  --bs-pink: #d63384;
+  --bs-red: #dc3545;
+  --bs-orange: #fd7e14;
+  --bs-yellow: #ffc107;
+  --bs-green: #198754;
+  --bs-teal: #20c997;
+  --bs-cyan: #0dcaf0;
+  --bs-white: #fff;
+  --bs-gray: #6c757d;
+  --bs-gray-dark: #343a40;
+  --bs-primary: #0d6efd;
+  --bs-secondary: #6c757d;
+  --bs-success: #198754;
+  --bs-info: #0dcaf0;
+  --bs-warning: #ffc107;
+  --bs-danger: #dc3545;
+  --bs-light: #f8f9fa;
+  --bs-dark: #212529;
+
+  --bs-body-bg: #f6f8fb;
+  --bs-body-color: #1f2328;
+  --bs-border-color: rgba(0,0,0,.08);
+
+  --bs-font-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+                        "Noto Sans", "Liberation Sans", sans-serif,
+                        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --bs-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+                        monospace;
+
+  /* App accents */
+  --app-accent: #7c4dff;    /* secondary accent for hovers, badges */
+  --app-accent-2: #00c2ff;  /* cyan accent for gradients */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(15, 20, 30, 0.06);
+  --card-radius: 1rem;
+}
+
+/***** 2) Dark theme overrides (works with data-theme="dark") *****/
+html[data-theme="dark"] {
+  --bs-body-bg: #101319;
+  --bs-body-color: #e7ebf0;
+  --bs-border-color: rgba(255,255,255,.08);
+  --glass-bg: rgba(20, 24, 32, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+/***** 3) Global resets & background *****/
+html, body { height: 100%; }
+body {
+  background:
+    radial-gradient(1200px 600px at 10% 0%, color-mix(in oklab, var(--bs-primary) 12%, transparent), transparent 60%),
+    radial-gradient(1000px 500px at 90% 0%, color-mix(in oklab, var(--app-accent-2) 12%, transparent), transparent 60%),
+    linear-gradient(180deg, color-mix(in oklab, var(--bs-white) 98%, transparent) 0%, transparent 100%),
+    var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+/***** 4) App frame (topbar + side rail) *****/
+.app-topbar { min-height: 56px; }
+
+.app-sidebar,
+.app-sidebar-static {
+  background: var(--glass-bg);
+  border-right: 1px solid var(--glass-border);
+}
+
+.app-sidebar-static { min-height: calc(100vh - 56px); }
+@media (max-width: 991.98px) { .app-sidebar-static { display: none; } }
+
+.list-group-item {
+  border: none;
+  border-radius: .75rem;
+  margin-bottom: .25rem;
+}
+.list-group-item.active {
+  background: linear-gradient(135deg, var(--bs-primary), var(--app-accent));
+  color: #fff;
+}
+
+/***** 5) Cards, glass, hover *****/
+.card, .img-thumbnail { border-radius: var(--card-radius); }
+.card.shadow-sm { box-shadow: 0 8px 24px rgba(0,0,0,.08) !important; }
+
+.card.glass, .card-glass, .navbar-glass, .toast, .offcanvas {
+  backdrop-filter: saturate(1.2) blur(12px);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--card-radius);
+}
+
+.app-hover { transition: transform .15s ease, box-shadow .15s ease; }
+.app-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.14);
+}
+
+/***** 6) Buttons *****/
+.btn {
+  border-radius: .75rem;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--bs-primary), var(--app-accent));
+  border: none;
+}
+.btn-primary:hover {
+  filter: brightness(1.05);
+}
+.btn-outline-secondary:hover {
+  background: color-mix(in oklab, var(--bs-secondary) 12%, transparent);
+}
+
+/***** 7) Forms (nicer focus, valid/invalid) *****/
+.form-control, .form-select {
+  border-radius: .7rem;
+  border-color: var(--bs-border-color);
+  background-color: color-mix(in oklab, var(--bs-white) 96%, transparent);
+}
+.form-control:focus, .form-select:focus {
+  border-color: color-mix(in oklab, var(--bs-primary) 40%, var(--bs-border-color));
+  box-shadow: 0 0 0 .2rem color-mix(in oklab, var(--bs-primary) 22%, transparent);
+}
+.was-validated .form-control:valid,
+.form-control.is-valid { border-color: var(--bs-success); }
+.was-validated .form-control:invalid,
+.form-control.is-invalid { border-color: var(--bs-danger); }
+
+.input-group-text {
+  border-radius: .7rem;
+  background: color-mix(in oklab, var(--bs-primary) 8%, var(--bs-white));
+}
+
+/***** 8) Progress bars *****/
+.progress {
+  height: 12px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--bs-dark) 6%, transparent);
+}
+.progress-bar {
+  border-radius: 999px;
+}
+
+/***** 9) Badges & pills *****/
+.badge.rounded-pill {
+  padding: .5rem .75rem;
+  font-weight: 600;
+}
+
+/***** 10) Toasts *****/
+.toast {
+  border-radius: .8rem;
+  box-shadow: 0 10px 24px rgba(0,0,0,.12);
+}
+
+/***** 11) Auth side images (unchanged URLs, just polish) *****/
+.auth-aside {
+  min-height: 100%;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.02) contrast(1.02);
+}
+.signin-bg {
+  background-image: linear-gradient(120deg, rgba(98,0,234,.22), rgba(0,153,255,.18)),
+    url('https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=1200&q=60&auto=format&fit=crop');
+}
+.signup-bg {
+  background-image: linear-gradient(120deg, rgba(0,200,83,.22), rgba(0,153,255,.18)),
+    url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&q=60&auto=format&fit=crop');
+}
+
+/***** 12) Utility helpers *****/
+.object-fit-cover { object-fit: cover; }
+.text-gradient {
+  background: linear-gradient(135deg, var(--bs-primary), var(--app-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

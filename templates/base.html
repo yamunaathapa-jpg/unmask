@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>Unmask.AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootswatch themes (Lux light / Cyborg dark) -->
+  <link id="themeLux"    rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/lux/bootstrap.min.css">
+  <link id="themeCyborg" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/cyborg/bootstrap.min.css" disabled>
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Your overrides -->
+  <link href="{{ url_for('static', filename='css/app.css') }}" rel="stylesheet">
+</head>
+<body>
+
+<!-- Topbar (trimmed: only brand, theme toggle, sign in/out) -->
+<nav class="navbar navbar-expand navbar-dark bg-primary app-topbar">
+  <div class="container-fluid">
+    <button class="btn btn-primary px-2 me-2 d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSidebar">
+      <i class="bi bi-list fs-5"></i>
+    </button>
+
+    <a class="navbar-brand fw-bold" href="{{ url_for('dashboard') }}">
+      <i class="bi bi-shield-check me-2"></i>UNMASK.AI
+    </a>
+
+    <ul class="navbar-nav ms-auto align-items-center gap-2">
+      <li class="nav-item">
+        <button id="themeToggle" class="btn btn-outline-light btn-sm" type="button" title="Toggle theme">
+          <i class="bi bi-moon-stars" id="themeIcon"></i>
+        </button>
+      </li>
+
+      {% if is_authed %}
+        <li class="nav-item">
+          <a class="btn btn-outline-light btn-sm" href="{{ url_for('signout') }}"><i class="bi bi-box-arrow-right"></i> Sign out</a>
+        </li>
+      {% else %}
+        <li class="nav-item">
+          <a class="btn btn-outline-light btn-sm" href="{{ url_for('signin') }}"><i class="bi bi-box-arrow-in-right"></i> Sign in</a>
+        </li>
+      {% endif %}
+    </ul>
+  </div>
+</nav>
+
+<!-- Sidebar -->
+<div class="offcanvas offcanvas-start app-sidebar" tabindex="-1" id="appSidebar">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title"><i class="bi bi-shield-check me-2"></i>UNMASK.AI</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <ul class="nav nav-pills flex-column mb-auto">
+      <li class="nav-item">
+        <a class="nav-link d-flex align-items-center gap-2{% if request.endpoint=='dashboard' %} active{% endif %}" href="{{ url_for('dashboard') }}">
+          <i class="bi bi-house-door"></i> Dashboard
+        </a>
+      </li>
+      {% if is_authed or is_guest %}
+      <li>
+        <a class="nav-link d-flex align-items-center gap-2{% if request.endpoint=='history' %} active{% endif %}" href="{{ url_for('history') }}">
+          <i class="bi bi-clock-history"></i> History
+        </a>
+      </li>
+      {% endif %}
+    </ul>
+    <div class="mt-auto small text-muted">
+      <hr>
+      <div>&copy; <span id="year"></span> Unmask.AI</div>
+    </div>
+  </div>
+</div>
+
+<!-- Main layout -->
+<div class="container-fluid">
+  <div class="row">
+    <aside class="col-lg-2 d-none d-lg-block app-sidebar-static">
+      <div class="p-3">
+        <div class="list-group list-group-flush">
+          <a class="list-group-item list-group-item-action d-flex align-items-center gap-2 {% if request.endpoint=='dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
+            <i class="bi bi-house-door"></i> Dashboard
+          </a>
+          {% if is_authed or is_guest %}
+          <a class="list-group-item list-group-item-action d-flex align-items-center gap-2 {% if request.endpoint=='history' %}active{% endif %}" href="{{ url_for('history') }}">
+            <i class="bi bi-clock-history"></i> History
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </aside>
+
+    <main class="col-lg-10 p-3 p-lg-4">
+      {% include "_flash.html" %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+<!-- Footer with SIGN UP CTA (kept) -->
+<footer class="border-top py-4">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between">
+    <div class="small text-muted">&copy; <span id="year"></span> Unmask.AI</div>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('signup') }}"><i class="bi bi-person-plus"></i> Sign up</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

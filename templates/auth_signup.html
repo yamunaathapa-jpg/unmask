@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10 col-xl-9">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-3">Create your account</h1>
+
+        <form method="post" class="row g-3 needs-validation" novalidate>
+          {{ form.hidden_tag() }}
+
+          <div class="col-md-4">
+            <label for="validationCustom01" class="form-label">First name</label>
+            {{ form.first_name(class="form-control", id="validationCustom01", required=True) }}
+            <div class="invalid-feedback">Please enter your first name.</div>
+          </div>
+
+          <div class="col-md-4">
+            <label for="validationCustom02" class="form-label">Last name</label>
+            {{ form.last_name(class="form-control", id="validationCustom02", required=True) }}
+            <div class="invalid-feedback">Please enter your last name.</div>
+          </div>
+
+          <div class="col-md-4">
+            <label for="validationCustomUsername" class="form-label">Username</label>
+            <div class="input-group has-validation">
+              <span class="input-group-text" id="inputGroupPrepend">@</span>
+              {{ form.username(class="form-control", id="validationCustomUsername",
+                               aria_describedby="inputGroupPrepend", required=True, placeholder="yourname") }}
+              <div class="invalid-feedback">Please choose a username.</div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="validationCustomEmail" class="form-label">Email</label>
+            {{ form.email(class="form-control", id="validationCustomEmail", type="email", required=True, placeholder="name@example.com") }}
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+
+            <div class="col-md-3">
+              <label for="validationCustomPwd" class="form-label">Password</label>
+              {{ form.password(class="form-control",
+                               id="validationCustomPwd",
+                               required=True,
+                               minlength="8",
+                               pattern="(?=.[a-z])(?=.[A-Z])(?=.*\\d).{8,}",
+                               placeholder="Strong password") }}
+              <div class="form-text">8+ chars incl. uppercase, lowercase, and a digit.</div>
+              <div class="invalid-feedback">Password doesn’t meet the policy.</div>
+            </div>
+
+            <div class="col-md-3">
+              <label for="validationCustomConfirm" class="form-label">Confirm</label>
+              {{ form.confirm(class="form-control", id="validationCustomConfirm", required=True, placeholder="Repeat password") }}
+              <div class="invalid-feedback">Passwords must match.</div>
+            </div>
+
+          <div class="col-md-6">
+            <label for="validationCustom03" class="form-label">City</label>
+            {{ form.city(class="form-control", id="validationCustom03", required=True) }}
+            <div class="invalid-feedback">Please provide a valid city.</div>
+          </div>
+
+          <div class="col-md-3">
+            <label for="validationCustom04" class="form-label">State</label>
+            {{ form.state(class="form-select", id="validationCustom04", required=True) }}
+            <div class="invalid-feedback">Please select a valid state.</div>
+          </div>
+
+          <div class="col-md-3">
+            <label for="validationCustom05" class="form-label">Zip</label>
+            {{ form.zip_code(class="form-control", id="validationCustom05", required=True) }}
+            <div class="invalid-feedback">Please provide a valid zip/postal code.</div>
+          </div>
+
+          <div class="col-12">
+            <div class="form-check">
+              {{ form.agree(class="form-check-input", id="invalidCheck", required=True) }}
+              <label class="form-check-label" for="invalidCheck">
+                Agree to terms and conditions
+              </label>
+              <div class="invalid-feedback">You must agree before submitting.</div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            {{ form.submit(class="btn btn-primary") }}
+            <a class="btn btn-outline-secondary ms-2" href="{{ url_for('guest') }}">Continue as Guest</a>
+          </div>
+        </form>
+
+        <hr>
+        <p class="mb-0">Already have an account? <a href="{{ url_for('signin') }}">Sign in</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

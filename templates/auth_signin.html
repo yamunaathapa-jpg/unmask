@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-3">Welcome back</h1>
+        <form method="post" class="row g-3 needs-validation" novalidate>
+          {{ form.hidden_tag() }}
+
+          <div class="col-12">
+            <label for="signinEmail" class="form-label">Email</label>
+            {{ form.email(class="form-control form-control-lg", id="signinEmail", type="email", required=True, placeholder="name@example.com") }}
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+
+          <div class="col-12">
+            <label for="signinPassword" class="form-label">Password</label>
+            {{ form.password(class="form-control form-control-lg", id="signinPassword", required=True, placeholder="Your password") }}
+            <div class="invalid-feedback">Please enter your password.</div>
+          </div>
+
+          <div class="col-12">
+            {{ form.submit(class="btn btn-primary btn-lg w-100") }}
+          </div>
+        </form>
+        <hr>
+        <p class="mb-0">New here?
+          <a href="{{ url_for('signup') }}">Create an account</a> or
+          <a href="{{ url_for('guest') }}">continue as Guest</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
